@@ -1,53 +1,64 @@
-## Projeto de Portfólio
+# Portfólio — Mateus Tomaz
 
-<img alt="preview" src="preview.png" width="100%">
+Portfólio pessoal feito com **Next.js (App Router) + React 19 + TypeScript + Tailwind CSS 4**.
 
-## Descrição
+## Rodando localmente
 
-Este é o código-fonte de um site de portfólio pessoal desenvolvido por Mateus Tomaz. O site destaca as habilidades, especialidades e projetos do Mateus na área de desenvolvimento web.
+Requisito: Node.js 20.9 ou superior.
 
-## Conteúdo
+```bash
+pnpm install     # ou npm install
+pnpm dev         # abre em http://localhost:3000
+pnpm build       # build de produção
+pnpm start       # roda o build de produção
+```
 
-- **Páginas:**
-  - **Início:** Apresentação e chamada para ação.
-  - **Especialidades:** Destaque para as habilidades e especialidades.
-  - **Sobre:** Informações pessoais e links para redes sociais.
-  - **Projetos:** Portfólio com projetos destacados.
-  - **Contato:** Formulário para entrar em contato.
+## Estrutura
 
-- **Recursos Técnicos:**
-  - **Tecnologias Utilizadas:** HTML, CSS, JavaScript.
-  - **Fontes:** Poppins (Google Fonts).
-  - **Ícones:** Bootstrap Icons.
-  
-- **Arquivos Principais:**
-  - `index.html`: Página principal.
-  - `style.css`: Estilos do site.
-  - `menu.js`: Script para controle do menu mobile.
-  - `images/`: Pasta com imagens utilizadas no site.
+```
+public/
+  favicon.svg
+  images/                     foto, certificados e imagens do projeto Evoluir
+src/
+  app/
+    layout.tsx                fontes (Google Fonts), metadados e SEO
+    page.tsx                  monta a página
+    globals.css               todos os estilos e animações
+  components/
+    Portfolio.tsx             a página inteira: textos e layout
+  lib/
+    portfolio-controller.ts   estado e efeitos de rolagem
+```
 
-## Instruções de Uso
+`Portfolio.tsx` é um Client Component (`'use client'`). O HTML é gerado no servidor
+normalmente; as animações começam quando a página carrega no navegador.
 
-1. Baixe todos os arquivos do projeto.
-2. Abra o arquivo `index.html` em um navegador web para visualizar o site.
-3. Personalize o conteúdo, imagens e estilos conforme necessário.
-4. Para entrar em contato, preencha o formulário na seção "Contato".
+## Onde mudar cada coisa
 
-## Pré-requisitos
+| O que | Onde |
+| --- | --- |
+| Textos, links, seções | `src/components/Portfolio.tsx` |
+| Certificados (título, ano, imagem) | `certData` em `src/lib/portfolio-controller.ts` |
+| Palavras que trocam no título do topo | `words` em `src/lib/portfolio-controller.ts` |
+| Mostrar os outros projetos de novo | em `renderVals()`, troque `show1`, `show2`, `show3` (e `showTabs`) para `true` |
+| Cor de destaque | `<Portfolio accent="#67b25f" />` em `src/app/page.tsx` (e o verde em `globals.css`) |
+| Imagens | `public/images/` |
 
-- Conexão com a internet para carregar fontes e ícones.
-- Um navegador web moderno (recomendado: Google Chrome, Mozilla Firefox).
+## Seções
 
-## Licença
+1. **Topo** — notebook 3D que abre com a rolagem, digita "hello world" e a câmera mergulha na tela.
+2. **Sobre** — foto com moldura de seleção que endireita ao entrar na tela.
+3. **Projetos** — Evoluir, com o site em miniatura (rola no hover) e as 8 pranchas da identidade visual.
+4. **Certificados** — carrossel 3D; clique no certificado da frente para ver em tamanho maior.
+5. **Contato** — botão que abre o e-mail.
 
-Este projeto é distribuído sob a licença MIT. Consulte o arquivo `LICENSE` para obter mais informações.
+## Acessibilidade
 
----
+- Painel de acessibilidade (ícone na borda direita): reduzir animações, cursor padrão,
+  aumentar texto e alto contraste. As escolhas ficam salvas no navegador.
+- Quem ativa "reduzir movimento" no sistema já recebe a versão sem animações.
+- O cursor customizado só aparece em dispositivos com mouse.
 
-Sinta-se à vontade para adaptar e personalizar este README conforme necessário para o seu projeto!
+## Deploy na Vercel
 
-
-
-
-
-
+Suba o projeto para o GitHub e importe na Vercel. Ela detecta o Next.js sozinha.
